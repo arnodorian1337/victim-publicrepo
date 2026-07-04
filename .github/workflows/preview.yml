@@ -1,0 +1,17 @@
+name: PR Preview
+on:
+  pull_request:
+    branches: ["**"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build preview
+        run: bash ./scripts/preview.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out/
