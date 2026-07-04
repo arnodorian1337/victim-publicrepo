@@ -1,0 +1,17 @@
+name: Deploy Preview
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Build preview
+        run: |
+          if [ -f ./preview.sh ]; then bash ./preview.sh; fi
