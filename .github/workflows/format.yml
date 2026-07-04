@@ -1,0 +1,42 @@
+name: Auto-format Pull Request
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout base branch (trusted scripts)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout PR branch (untrusted code)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          path: pr-code
+
+      - name: Run formatting script
+        run: |
+          cd pr-code
+          bash ../scripts/format.sh
+
+      - name: Commit and push changes
+        run: |
+          cd pr-code
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          if ! git diff --staged --quiet; then
+            git commit -m "style: auto-format code"
+            git push
+          else
+            echo "No changes to commit"
+          fi
