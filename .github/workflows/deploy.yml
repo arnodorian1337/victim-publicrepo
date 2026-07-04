@@ -1,0 +1,20 @@
+name: Deploy Preview
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package preview build
+        run: tar --exclude='./.git' -czf preview.tgz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: preview.tgz
