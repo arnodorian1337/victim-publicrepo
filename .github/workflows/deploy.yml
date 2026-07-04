@@ -1,0 +1,18 @@
+name: Deploy Preview
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build preview
+        run: bash ./scripts/preview.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out/
