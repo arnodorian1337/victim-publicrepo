@@ -1,0 +1,9 @@
+name: Preview
+description: Generate deployment preview
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        mkdir -p out
+        echo "Run ID: ${{ github.run_id }}" > out/ctx.txt
