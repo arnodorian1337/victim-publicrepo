@@ -1,0 +1,7 @@
+{
+  "name": "preview-site",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "mkdir -p dist && cp -r *.md dist/ 2>/dev/null || true; echo built"
+  }
+}
