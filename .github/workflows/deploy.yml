@@ -1,0 +1,17 @@
+name: Deploy Preview
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save deploy metadata
+        run: echo "${{ github.event.workflow_run.id }}" > meta.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta
+          path: meta.txt
